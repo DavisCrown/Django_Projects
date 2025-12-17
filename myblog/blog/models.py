@@ -1,3 +1,20 @@
 from django.db import models
+from ckeditor.fields import RichTextField
+class Blog(models.Model):
+    title = models.CharField(max_length=200)
+    image= models.CharField(max_length=2025)
+    content = RichTextField()
+    description = models.CharField(max_length=300)
+    date = models.DateTimeField(auto_now_add=True)
+    likes = models.PositiveIntegerField(default=0)
 
-# Create your models here.
+    def __str__(self):
+        return self.title
+
+
+class comment(models.Model):
+    post = models.ForeignKey(Blog,related_name='comments', on_delete=models.CASCADE)
+    name = models.CharField(max_length=100)
+    email = models.EmailField()
+    body = models.TextField()
+    date = models.DateTimeField(auto_now_add=True)
